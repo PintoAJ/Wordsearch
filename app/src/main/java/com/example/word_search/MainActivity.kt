@@ -50,26 +50,10 @@ import androidx.room.Room
 import java.io.File
 import com.example.word_search.Direction
 import com.example.word_search.WordBankItem
+import androidx.compose.runtime.toMutableStateList
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 
 class MainActivity : ComponentActivity() {
-//    private val db by lazy {
-//        Room.databaseBuilder(
-//            applicationContext,
-//            WordDatabase::class.java,
-//            "words.db"
-//        ).build()
-//    }
-
-//    private val viewModel by viewModels<WordViewModel>(
-//        factoryProducer = {
-//            object : ViewModelProvider.Factory {
-//                override fun <T : ViewModel> create(modelClass: Class<T>): T {
-//                    return WordViewModel(db.dao) as T
-//                }
-//            }
-//        }
-//    )
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -125,16 +109,12 @@ fun loadWords(context: Context, filename: String): MutableMap<Int, MutableList<S
 fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
     val gridLength = 10
     val targetWords = 10
-    var wordsFound = 0
     val bgColor = Color.Green
-    val (gridData, pairs, words) = remember { getLetters(wordMap, gridLength, targetWords) }
 
     var id by remember { mutableIntStateOf(-1) }
-    var id2 by remember { mutableIntStateOf(-1) }
-    var cell by remember { mutableIntStateOf(-1) }
-    var cell2 by remember { mutableIntStateOf(-1) }
-    //val gridData: List<GridData> = remember { getLetters(wordMap, gridLength) }
-    //val pairs = remember { mutableStateListOf<List<Int>>() }
+    val wordsFound = remember { mutableIntStateOf(0) }
+    val found = remember { List(10) {false}.toMutableStateList() }
+    val (gridData, pairs, words) = remember { getLetters(wordMap, gridLength, targetWords) }
 
     // Background green square
     Box(
@@ -160,7 +140,28 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
                         if (id == -1) {
                             id = data.id
                         } else {
-                            id2 = data.id
+                            val first = id
+                            val second = data.id
+
+                            Log.d("test", "First, second: $first, $second")
+
+                            // check for valid pair
+                            val index = pairs.indexOfFirst {
+                                (it.first == first && it.second == second) ||
+                                (it.first == second && it.second == first)
+                            }
+
+                            Log.d("test", "Index: $index")
+
+                            // acknowledge found words
+                            if (index != -1 && !found[index]) {
+                                found[index] = true
+                                wordsFound.intValue++
+                            }
+                            id = -1
+
+                            Log.d("test", "Found: $found")
+                            Log.d("test", "Words found: $wordsFound")
                         }
 
                     }
@@ -176,38 +177,12 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
                 .padding(start = 30.dp, end = 30.dp, bottom = 100.dp)
                 .background(Color.White)
         ) {
-            items(words) {word ->
-                var checked by remember {mutableStateOf(false)}
+            itemsIndexed(words) {index, word ->
                 WordBankItem(
                     text = word,
-                    checked = checked,
-                    onCheckedChange = {
-                        checked = it
-                    }
+                    checked = found[index]
                 )
             }
-        }
-
-        // check for valid pair
-        if (id != -1 && id2 != -1) {
-            for (pair in pairs) {
-                Log.d("find", "pair: $pair")
-                Log.d("find", "id: $id, id2: $id2")
-
-                val match1 = pair[0] == id && pair[1] == id2
-                val match2 = pair[0] == id2 && pair[1] == id
-
-                Log.d("find", "match1: $match1")
-                Log.d("find", "match2: $match2")
-
-                if (match1 or match2) {
-                    wordsFound++
-                    break
-                }
-            }
-
-            id = -1
-            id2 = -1
         }
     }
 }
@@ -215,12 +190,12 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
 /**
  * Uses word bank to populate grid of letters
  */
-fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, targetWords: Int): Triple<List<GridData>, List<List<Int>>, List<String>> {
+fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, targetWords: Int): Triple<List<GridData>, MutableList<Pair<Int, Int>>, List<String>> {
     val rows = mutableListOf<StringBuilder>()
     val items = mutableListOf<GridData>()
     val letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    val pairs = mutableStateListOf<List<Int>>()
-    val words = mutableStateListOf<String>()
+    val pairs = mutableListOf<Pair<Int, Int>>()
+    val words = mutableListOf<String>()
 
     // initialize empty grid
     for (i in 1..gridLength) {
@@ -286,7 +261,7 @@ fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, t
                         Log.d("pairs", "p1,p2: ($p1,$p2)")
                         Log.d("pairs", "word: $word")
 
-                        pairs.add(listOf(p1, p2))
+                        pairs.add(Pair(p1, p2))
                         words.add(word)
 
                         wordFound = true

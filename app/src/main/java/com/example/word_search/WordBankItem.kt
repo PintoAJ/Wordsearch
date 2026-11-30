@@ -28,17 +28,17 @@ import androidx.compose.ui.graphics.Color
 fun WordBankItem (
     text: String,
     checked: Boolean,
-    modifier: Modifier = Modifier,
-    onCheckedChange: (Boolean) -> Unit
+    modifier: Modifier = Modifier
+//    onCheckedChange: (Boolean) -> Unit
 ) {
     Row (
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Checkbox(
+        /*Checkbox(
             checked = checked,
             onCheckedChange = onCheckedChange
-        )
+        )*/
 
         AnimatedStrikethroughText(
             text = text,
