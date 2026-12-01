@@ -52,6 +52,7 @@ import com.example.word_search.Direction
 import com.example.word_search.WordBankItem
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.material3.AlertDialog
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,12 +60,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Word_SearchTheme {
-                val wordMap: MutableMap<Int, MutableList<String>> = loadWords(this, "wordbank.txt")
-                Log.d("wordbank", "Length: " + wordMap.size)
-
-                for ((num, list) in wordMap) {
-                    Log.d("wordbank", "$num: " + list[0] + ", " + list[list.size - 1])
-                }
+                val wordMap: MutableMap<Int, MutableList<String>> =
+                    remember { loadWords(this, "wordbank.txt") }
+//                Log.d("wordbank", "Length: " + wordMap.size)
+//
+//                for ((num, list) in wordMap) {
+//                    Log.d("wordbank", "$num: " + list[0] + ", " + list[list.size - 1])
+//                }
 
                 InitGrid(wordMap)
             }
@@ -111,10 +113,27 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
     val targetWords = 10
     val bgColor = Color.Green
 
-    var id by remember { mutableIntStateOf(-1) }
-    val wordsFound = remember { mutableIntStateOf(0) }
-    val found = remember { List(10) {false}.toMutableStateList() }
-    val (gridData, pairs, words) = remember { getLetters(wordMap, gridLength, targetWords) }
+    var gameId by remember { mutableIntStateOf(0) }
+    var id by remember(gameId) { mutableIntStateOf(-1) }
+    val wordsFound = remember(gameId) { mutableIntStateOf(0) }
+    val found = remember(gameId) { List(targetWords) {false}.toMutableStateList() }
+    val (gridData, pairs, words) = remember(gameId) { getLetters(wordMap, gridLength, targetWords) }
+
+    // GameOver dialog
+    if (wordsFound.intValue >= targetWords) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Congratulations!") },
+            text = { Text("You found all the words") },
+            confirmButton = {
+                Button(
+                    onClick = { gameId++ }
+                ) {
+                    Text("New Game")
+                }
+            }
+        )
+    }
 
     // Background green square
     Box(
