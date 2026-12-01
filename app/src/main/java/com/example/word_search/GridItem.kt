@@ -2,6 +2,7 @@ package com.example.word_search
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
@@ -22,13 +23,14 @@ fun GridButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier
-            .background(Color.White),
         colors = ButtonColors(Color.White,
             Color.Black,
             Color.White,
             Color.Black),
-        contentPadding = PaddingValues(0.dp)
+        contentPadding = PaddingValues(0.dp),
+        modifier = Modifier
+            .background(Color.White)
+            .aspectRatio(1f)
     ){
         Text(text = letter)
     }

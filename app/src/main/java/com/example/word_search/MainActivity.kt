@@ -36,6 +36,7 @@ import android.util.Log
 import androidx.activity.viewModels
 import androidx.collection.mutableIntListOf
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,6 +54,12 @@ import com.example.word_search.WordBankItem
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.AlertDialog
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -142,49 +149,76 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
             .background(color = bgColor),
     ) {
 
-        // Grid of letters
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(gridLength),
-            contentPadding = PaddingValues(0.dp),
+        Box (
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .padding(top = 100.dp)
                 .background(Color.White)
         ) {
-            // Buttons record where they were pressed
-            items(gridData, key = {item -> item.id}) {data ->
-                GridItem(
-                    item = data,
-                    onClick = {
-                        if (id == -1) {
-                            id = data.id
-                        } else {
-                            val first = id
-                            val second = data.id
+            // Grid of letters
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(gridLength),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // Buttons record where they were pressed
+                items(gridData, key = { item -> item.id }) { data ->
+                    GridItem(
+                        item = data,
+                        onClick = {
+                            if (id == -1) {
+                                id = data.id
+                            } else {
+                                val first = id
+                                val second = data.id
 
-                            Log.d("test", "First, second: $first, $second")
+                                Log.d("test", "First, second: $first, $second")
 
-                            // check for valid pair
-                            val index = pairs.indexOfFirst {
-                                (it.first == first && it.second == second) ||
-                                (it.first == second && it.second == first)
+                                // check for valid pair
+                                val index = pairs.indexOfFirst {
+                                    (it.first == first && it.second == second) ||
+                                            (it.first == second && it.second == first)
+                                }
+
+                                Log.d("test", "Index: $index")
+
+                                // acknowledge found words
+                                if (index != -1 && !found[index]) {
+                                    found[index] = true
+                                    wordsFound.intValue++
+                                }
+                                id = -1
+
+                                Log.d("test", "Found: $found")
+                                Log.d("test", "Words found: $wordsFound")
                             }
 
-                            Log.d("test", "Index: $index")
-
-                            // acknowledge found words
-                            if (index != -1 && !found[index]) {
-                                found[index] = true
-                                wordsFound.intValue++
-                            }
-                            id = -1
-
-                            Log.d("test", "Found: $found")
-                            Log.d("test", "Words found: $wordsFound")
                         }
+                    )
+                }
+            }
 
+            // Lines for found words
+            Canvas(
+                modifier = Modifier.matchParentSize()
+            ) {
+                val cell = size.width / gridLength
+                fun center(id: Int): Offset {
+                    val row = (id - 1) / gridLength
+                    val col = (id - 1) % gridLength
+                    return Offset(col * cell + cell / 2, row * cell + cell / 2)
+                }
+                pairs.forEachIndexed { index, pair ->
+                    if (found[index]) {
+                        drawLine(
+                            color = Color.Black.copy(alpha = 0.32f),
+                            start = center(pair.first),
+                            end = center(pair.second),
+                            strokeWidth = cell * 0.7f,
+                            cap = StrokeCap.Round
+                        )
                     }
-                )
+                }
             }
         }
 
