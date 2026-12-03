@@ -57,9 +57,14 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.layout.Spacer
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -143,16 +148,20 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
     }
 
     // Background green square
-    Box(
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
-            .background(color = bgColor),
+            .background(color = bgColor)
+            .safeDrawingPadding()
     ) {
+
+        Spacer(modifier = Modifier.weight(2f))
 
         Box (
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 100.dp)
+                //.align(Alignment.CenterHorizontally)
+                //.padding(top = 100.dp)
                 .background(Color.White)
         ) {
             // Grid of letters
@@ -222,21 +231,29 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
             }
         }
 
+        Spacer(modifier = Modifier.weight(1f))
+
         // Word Bank
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(start = 30.dp, end = 30.dp, bottom = 100.dp)
+                //.align(Alignment.CenterHorizontally)
+                .padding(start = 27.dp, end = 27.dp)//, bottom = 100.dp)
                 .background(Color.White)
         ) {
             itemsIndexed(words) {index, word ->
                 WordBankItem(
                     text = word,
-                    checked = found[index]
+                    checked = found[index],
+                    modifier = Modifier.border(
+                        width = 1.dp,
+                        color = Color.Black.copy(0.32f)
+                    )
                 )
             }
         }
+
+        Spacer(modifier = Modifier.weight(1f))
     }
 }
 
@@ -295,13 +312,13 @@ fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, t
 
             if (potentialWords != null) {
                 for (word in potentialWords) {
-                    if (constraints.isEmpty() || verifyWord(constraints.toMap(), word)) {
+                    if (constraints.isEmpty() || (verifyWord(constraints.toMap(), word) && noSubstrings(word, words))) {
 
                         for (i in (0..<len)) {
                             val r2 = row + (dir.dy * i)
                             val c2 = col + (dir.dx * i)
 
-                            rows[r2][c2] = word[i]
+                            rows[r2][c2] = word[i].uppercaseChar()
                         }
 
                         // store coordinate points
@@ -315,7 +332,7 @@ fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, t
                         Log.d("pairs", "word: $word")
 
                         pairs.add(Pair(p1, p2))
-                        words.add(word)
+                        words.add(word.replaceFirstChar { it.uppercaseChar() })
 
                         wordFound = true
                         count++
@@ -355,11 +372,37 @@ fun getLetters(wordMap: MutableMap<Int, MutableList<String>>, gridLength: Int, t
 }
 
 /**
- * Checks if a word fits the required letter constraints
+ * Checks if a potential word fits the required letter constraints
  */
 fun verifyWord(constraints: Map<Int, String>, word: String): Boolean {
     for ((index, letter) in constraints) {
         if (word[index].toString() != letter) {
+            return false
+        }
+    }
+
+    return true
+}
+
+/**
+ * Checks if a potential word is a substring of another word already placed in the grid
+ */
+fun noSubstrings(word: String, placedWords: List<String>): Boolean {
+    for (placedWord in placedWords) {
+        if (
+            // checks that the potential word is not a substring of a placed word
+            // Ex. "land" is potential, "farmland" is placed
+            placedWords.contains(word)
+            || placedWords.reversed().contains(word)
+            || placedWords.contains(word.reversed())
+            || placedWords.reversed().contains(word.reversed())
+
+            // checks that the potential word does not overlap a placed word
+            // Ex. "farmland" is potential, "land" is placed
+            || word.contains(placedWord)
+            || word.contains(placedWord.reversed())
+            || word.reversed().contains(placedWord)
+            || word.reversed().contains(placedWord.reversed())) {
             return false
         }
     }
