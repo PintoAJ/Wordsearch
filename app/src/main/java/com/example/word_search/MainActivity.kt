@@ -131,12 +131,28 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
     val found = remember(gameId) { List(targetWords) {false}.toMutableStateList() }
     val (gridData, pairs, words) = remember(gameId) { getLetters(wordMap, gridLength, targetWords) }
 
+    // Introduction dialog
+    if (gameId == 0) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Welcome To The Word Search!") },
+            text = { Text("Your goal is to find all the hidden words in the grid.\nClick on two points in the grid to check for a word. ") },
+            confirmButton = {
+                Button(
+                    onClick = { gameId++ }
+                ) {
+                    Text("I'm ready!")
+                }
+            }
+        )
+    }
+
     // GameOver dialog
     if (wordsFound.intValue >= targetWords) {
         AlertDialog(
             onDismissRequest = {},
             title = { Text("Congratulations!") },
-            text = { Text("You found all the words") },
+            text = { Text("You found all the words.\nCurrent win streak: $gameId") },
             confirmButton = {
                 Button(
                     onClick = { gameId++ }

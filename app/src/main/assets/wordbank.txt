@@ -115,7 +115,7 @@ abutments
 abuts
 abuzz
 abysmal
-abyss.
+abyss
 acacia
 acacias
 academe
@@ -292,11 +292,11 @@ activists
 activity
 actor
 actors
-actress.
+actress
 acts
 actual
 actuality
-actually.
+actually
 actuarial
 actuary
 actuate
@@ -340,7 +340,7 @@ additional
 additions
 additive
 addle
-address.
+address
 addressee
 adds
 adduce
@@ -659,7 +659,7 @@ ailment
 ailments
 ails
 aim
-aimless.
+aimless
 aims
 air
 airbag
@@ -733,7 +733,7 @@ alarmist
 alarmists
 alarms
 alas
-albatross.
+albatross
 albeit
 albino
 albinos
@@ -770,7 +770,7 @@ algebraic
 algorithm
 algorithms
 alias
-alibi.
+alibi
 alibis
 alien
 alienable
@@ -846,7 +846,7 @@ allusions
 allusive
 alluvial
 alluvium
-ally.
+ally
 almanac
 almanack
 almanacks
@@ -912,7 +912,7 @@ aluminium
 aluminum
 alumna
 alumnae
-alumni.
+alumni
 alumnus
 alums
 alveolar
@@ -925,7 +925,7 @@ amalgamations
 amalgams
 amanuensis
 amaryllis
-amass.
+amass
 amateur
 amateurish
 amateurism
@@ -975,7 +975,7 @@ amidships
 amidst
 amigo
 amigos
-amiss.
+amiss
 amity
 ammo
 ammonia
@@ -1429,7 +1429,7 @@ applications
 applicator
 applicators
 applique
-apply.
+apply
 appoint
 appointee
 appointment
@@ -1481,7 +1481,7 @@ apropos
 apse
 apt
 aptitude
-aptness.
+aptness
 aqua
 aqualung
 aqualungs
@@ -1802,7 +1802,7 @@ assemblage
 assemble
 assembler
 assemblers
-assembly.
+assembly
 assemblyman
 assemblymen
 assemblywoman
@@ -1814,7 +1814,7 @@ assertion
 assertions
 assertive
 asserts
-assess.
+assess
 assessment
 assessments
 assessor
@@ -2148,7 +2148,7 @@ awakens
 award
 awards
 aware
-awareness.
+awareness
 awash
 away
 awe
@@ -2543,7 +2543,7 @@ barometer
 barometers
 barometric
 baron
-baroness.
+baroness
 baronet
 baronetcy
 baronets
@@ -2583,7 +2583,7 @@ baseball
 baseballs
 baseboard
 baseboards
-baseless.
+baseless
 baseline
 basement
 basements
@@ -2592,7 +2592,7 @@ basest
 bash
 bashful
 basic
-basically.
+basically
 basics
 basil
 basilica
@@ -2942,7 +2942,7 @@ bellows
 bells
 bellwether
 bellwethers
-belly.
+belly
 bellyache
 bellybutton
 bellybuttons
@@ -3143,7 +3143,7 @@ bike
 biker
 bikers
 bikie
-bikini.
+bikini
 bikinis
 bilabial
 bilabials
@@ -3217,7 +3217,7 @@ biological
 biologist
 biologists
 biology
-biomass.
+biomass
 biome
 biomedical
 biometric
@@ -3405,7 +3405,7 @@ blend
 blender
 blenders
 blends
-bless.
+bless
 blest
 blether
 blethers
@@ -3432,7 +3432,7 @@ blinkers
 blinks
 blip
 blips
-bliss.
+bliss
 blissful
 blister
 blisters
@@ -3543,7 +3543,7 @@ bluebird
 bluebirds
 bluebottle
 bluefish
-bluegrass.
+bluegrass
 blueish
 bluejay
 bluejays
@@ -3556,7 +3556,7 @@ bluff
 bluffs
 bluish
 blunder
-blunderbuss.
+blunderbuss
 blunders
 blunt
 blunter
@@ -3976,7 +3976,7 @@ brandy
 brash
 brasher
 brashest
-brass.
+brass
 brasserie
 brassica
 brassicas
@@ -4122,7 +4122,7 @@ brighten
 brightens
 brighter
 brightest
-brightness.
+brightness
 brights
 brigs
 brill
@@ -4173,7 +4173,7 @@ broadsheet
 broadsheets
 broadside
 brocade
-broccoli.
+broccoli
 brochure
 brogue
 broil
@@ -4372,7 +4372,7 @@ bullshitter
 bullshitters
 bullwhip
 bullwhips
-bully.
+bully
 bullyboy
 bullyboys
 bulrush
@@ -4461,7 +4461,7 @@ burkas
 burlap
 burlesque
 burliest
-burly.
+burly
 burn
 burner
 burners
@@ -4507,7 +4507,7 @@ bushwhack
 bushwhacks
 bushy
 busiest
-business.
+business
 busk
 busker
 buskers
@@ -4540,7 +4540,7 @@ buttercream
 buttercup
 buttercups
 butterfat
-butterfly.
+butterfly
 buttermilk
 butters
 butterscotch
@@ -4576,7 +4576,7 @@ bygone
 bylaw
 bylaws
 byline
-bypass.
+bypass
 bypast
 byproduct
 byproducts
@@ -4988,7 +4988,7 @@ caregiver
 caregivers
 carer
 carers
-caress.
+caress
 caretaker
 caretakers
 careworn
@@ -5696,7 +5696,7 @@ cherubic
 cherubim
 cherubs
 chervil
-chess.
+chess
 chessboard
 chessboards
 chessman
@@ -5762,7 +5762,7 @@ chill
 chillax
 chiller
 chillers
-chilli.
+chilli
 chilliest
 chillis
 chillout
@@ -7070,7 +7070,7 @@ confessionals
 confessions
 confessor
 confessors
-confetti.
+confetti
 confidant
 confidante
 confidants
@@ -7412,7 +7412,7 @@ contraptions
 contrapuntal
 contrarian
 contrarians
-contrarily.
+contrarily
 contrariwise
 contrary
 contrast
@@ -7477,7 +7477,7 @@ conversationalist
 conversationalists
 conversations
 converse
-conversely.
+conversely
 conversion
 conversions
 convert
@@ -7607,7 +7607,7 @@ cords
 corduroy
 corduroys
 core
-corgi.
+corgi
 corgis
 coriander
 cork
@@ -8075,7 +8075,7 @@ credential
 credentials
 credibility
 credible
-credibly.
+credibly
 credit
 creditable
 creditor
@@ -8171,7 +8171,7 @@ criterion
 criterions
 critic
 critical
-critically.
+critically
 criticise
 criticism
 criticisms
@@ -8349,7 +8349,7 @@ cucumbers
 cud
 cuddle
 cuddliest
-cuddly.
+cuddly
 cudgel
 cudgels
 cuds
@@ -8431,14 +8431,14 @@ curlews
 curlicue
 curliest
 curls
-curly.
+curly
 curmudgeon
 curmudgeons
 currant
 currants
 currency
 current
-currently.
+currently
 currents
 curricula
 curricular
@@ -8527,7 +8527,7 @@ cutup
 cutups
 cyan
 cyanide
-cyberbully.
+cyberbully
 cybercafe
 cybercrime
 cybernetic
@@ -8609,10 +8609,10 @@ dags
 daguerreotype
 dahlia
 dahlias
-daily.
+daily
 daintiest
 dainty
-daiquiri.
+daiquiri
 daiquiris
 dairy
 dairymaid
@@ -9108,7 +9108,7 @@ delete
 deleterious
 deletion
 deletions
-deli.
+deli
 deliberate
 deliberation
 deliberations
@@ -15201,7 +15201,7 @@ gradual
 graduate
 graduation
 graduations
-graffiti.
+graffiti
 graft
 grafts
 grail
@@ -19379,7 +19379,7 @@ kitten
 kittenish
 kittens
 kitty
-kiwi.
+kiwi
 kiwifruit
 kiwifruits
 kiwis
@@ -20760,7 +20760,7 @@ macabre
 macadam
 macadamia
 macadamias
-macaroni.
+macaroni
 macaroon
 macaroons
 macaw
@@ -21231,7 +21231,7 @@ martial
 martin
 martinet
 martinets
-martini.
+martini
 martinis
 martins
 marts
@@ -24223,7 +24223,7 @@ orientation
 orientations
 orients
 orifice
-origami.
+origami
 origin
 original
 originality
@@ -24892,7 +24892,7 @@ panhandlers
 panic
 panicky
 panics
-panini.
+panini
 paninis
 panniers
 panorama
@@ -24924,7 +24924,7 @@ pap
 papa
 papacy
 papal
-paparazzi.
+paparazzi
 paparazzo
 papas
 papaya
@@ -25198,7 +25198,7 @@ pastoralism
 pastoralist
 pastoralists
 pastors
-pastrami.
+pastrami
 pastry
 pasts
 pasture
@@ -25546,7 +25546,7 @@ peppermill
 peppermills
 peppermint
 peppermints
-pepperoni.
+pepperoni
 pepperpot
 pepperpots
 peppers
@@ -28256,7 +28256,7 @@ quotidian
 quotient
 quotients
 qwerty
-rabbi.
+rabbi
 rabbinic
 rabbinical
 rabbis
@@ -28557,7 +28557,7 @@ ravens
 raver
 ravers
 ravine
-ravioli.
+ravioli
 raviolis
 ravish
 raw
@@ -29900,7 +29900,7 @@ rift
 rifts
 rig
 rigamarole
-rigatoni.
+rigatoni
 right
 righteous
 rightful
@@ -30422,7 +30422,7 @@ sadomasochism
 sadomasochist
 sadomasochistic
 sadomasochists
-safari.
+safari
 safaris
 safe
 safecracker
@@ -30473,7 +30473,7 @@ salad
 salads
 salamander
 salamanders
-salami.
+salami
 salamis
 salary
 salaryman
@@ -30555,7 +30555,7 @@ sampans
 sample
 sampler
 samplers
-samurai.
+samurai
 samurais
 sanatoria
 sanatorium
@@ -31677,7 +31677,7 @@ shamrock
 shamrocks
 shams
 shandy
-shanghai.
+shanghai
 shanghais
 shank
 shanks
@@ -32310,7 +32310,7 @@ skew
 skewer
 skewers
 skews
-ski.
+ski
 skid
 skids
 skiers
@@ -33210,7 +33210,7 @@ spacious
 spacy
 spade
 spadework
-spaghetti.
+spaghetti
 spake
 spam
 spammer
@@ -34987,7 +34987,7 @@ survivor
 survivors
 susceptibility
 susceptible
-sushi.
+sushi
 suspect
 suspects
 suspend
@@ -35535,7 +35535,7 @@ tawny
 tax
 taxable
 taxation
-taxi.
+taxi
 taxicab
 taxicabs
 taxidermist
@@ -36512,7 +36512,7 @@ torso
 torsos
 tort
 torte
-tortellini.
+tortellini
 tortilla
 tortillas
 tortoise
@@ -37143,7 +37143,7 @@ tsarinas
 tsarist
 tsarists
 tsars
-tsunami.
+tsunami
 tsunamis
 tub
 tuba
@@ -38327,7 +38327,7 @@ verify
 verisimilitude
 veritable
 verity
-vermicelli.
+vermicelli
 vermilion
 vermin
 verminous
@@ -39096,5 +39096,5 @@ zookeeper
 zoologist
 zoology
 zoom
-zucchini.
+zucchini
 zygote
