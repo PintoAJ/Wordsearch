@@ -136,7 +136,7 @@ fun InitGrid(wordMap: MutableMap<Int, MutableList<String>>) {
         AlertDialog(
             onDismissRequest = {},
             title = { Text("Welcome To The Word Search!") },
-            text = { Text("Your goal is to find all the hidden words in the grid.\nClick on two points in the grid to check for a word. ") },
+            text = { Text("Your goal is to find all the hidden words in the grid.\nClick on the first and last letters of a word to find it ") },
             confirmButton = {
                 Button(
                     onClick = { gameId++ }
